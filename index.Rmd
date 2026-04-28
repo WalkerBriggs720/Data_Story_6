@@ -1,0 +1,19 @@
+--- 
+title: "Data Story 6"
+author: "Walker Briggs"
+date: "`r Sys.Date()`"
+site: bookdown::bookdown_site
+output: 
+  bookdown::gitbook:
+    config:
+      sharing:
+        facebook: false
+        twitter: false
+documentclass: book
+bibliography: [bibliography.bib]
+biblio-style: apalike
+link-citations: yes
+github-repo: https://github.com/ericmkeen/bookdown_minimal
+description: "Focusing on: Quality Education and Gender Equality"
+---
+

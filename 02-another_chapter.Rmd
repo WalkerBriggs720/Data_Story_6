@@ -1,0 +1,108 @@
+---
+output: html_document
+editor_options: 
+  chunk_output_type: console
+---
+# SDG 4: Quality Education
+
+Sustainable Development Goal #4 (Quality Education) is one of the most critical
+SDG's that currently exist. The goal of SDG 4 is to “ensure inclusive, equitable, and quality education for all while promoting lifelong learning opportunities” (Gongade et al. 2025). Accessibility to quality education not only is influential for developing brains, but it also brings the opportunity to break pre-existing poverty cycles. The United Nations found that around 272 million children were still not enrolled in primary or secondary school (The Global Goals, n.d.). This issue significantly impacts developing countries more than others.
+
+&nbsp;
+
+**Exploring the Data**
+
+To better understand the the disparity of education levels, data regarding global literacy rates will be explored. 
+
+&nbsp;
+
+**(Plot 1)**
+
+```{r, echo=FALSE, message=FALSE }
+library(dplyr)
+library(readr)
+library(ggplot2)
+
+url <- 'https://ourworldindata.org/grapher/literate-and-illiterate-world-population.csv?v=1&csvType=full&useColumnShortNames=true'
+literacy <- read_csv(url) 
+
+## literacy %>% head
+
+ggplot(literacy, aes(x = `literacy_rate`,
+                     y = `year`)) +
+  geom_point(size = 0.7) +
+    labs(
+      title = "Global Literacy Rate (from 1600 - present day)",
+      x = "Literacy Rate",
+      y = "Year",
+      color = ""
+    )
+```
+
+&nbsp;
+
+**(Plot 2)** 
+
+```{r, echo=FALSE, message=FALSE }
+library(dplyr)
+library(readr)
+library(ggplot2)
+
+url <- 'https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.csv?v=1&csvType=full&useColumnShortNames=true'
+
+internet <- read_csv(url) 
+
+## internet %>% head
+
+internet %>%
+  filter(entity %in% c("Honduras", "Canada", "Colombia", "Chad", "South Africa", "Portugal", "Papua New Guinea")) %>%
+  ggplot(aes(x = `it_net_user_zs`,
+             y = `year`,
+             color = entity)) +
+   geom_path(linewidth=0.7) +
+  labs(
+    title = "Share of Population Using The Internet (2025)",
+    x = "Percent using the internet",
+    y = "Year",
+    color = "Country")
+```
+
+&nbsp;
+
+**(Plot 3)** 
+
+```{r, echo=FALSE, message=FALSE }
+library(dplyr)
+library(readr)
+library(ggplot2)
+
+url <- 'https://ourworldindata.org/grapher/education-spending.csv?v=1&csvType=full&useColumnShortNames=true&level=all&spending_type=gdp_share'
+
+gov <- read_csv(url) 
+
+## gov %>% head
+
+gov %>%
+  filter(entity %in% c("Honduras", "Canada", "Colombia", "Chad", "South Africa", "Portugal", "Papua New Guinea")) %>%
+  
+  ggplot(aes(x = `combined_expenditure_share_gdp`,
+             y = `year`,
+             color = entity)) +
+   geom_point(size=1.5) +
+  labs(
+    title = "Government Spending on Education as a Share of GDP, 2024",
+    x = "Government Spending",
+    y = "Year",
+    color = "Country")
+```
+
+&nbsp;
+
+Within SDG 4, the United Nations has a multi targeted approach to quality education. The specific targets for SDG 4 and quality education are: (4.1) Free primary and secondary education, (4.2) Equal access to quality pre-primary education, (4.3) Equal access to affordable technical, vocational and higher education, (4.4) Increase the number of people with relevant skills for financial success, (4.5) Eliminate all discrimination in education, (4.6) Universal literacy and numeracy, (4.7) Education for sustainable development and global citizenship, (4.8) Build and upgrade inclusive and safe schools, (4.9) Expand higher education scholarships for developing countries, (4A) Increase the supply of quality teachers in developing countries (The Global Goals, n.d.).
+
+There are many fascinating statistics that will help to provide data driven context. From 2015 to 2024, primary school completion rate increased from 85% to 88%. Lower secondary completion rate increased from 74% to 78% from 2015 to 2024. Also from 2015 to 2024, upper secondary completion rate increased from 53% to 60% (The Global Goals, n.d.). In 2019, 58% of children have achieved minimum reading proficiency globally and 44% reached the minimum mathematics proficiency (The Global Goals, n.d.). Though global education completion rates were increasing in 2019, they began to decrease from this point on with nearly a 15 point decline in mathematics proficiency and a 10 point decline in reading proficiency. This may be attributed to Covid-19 and the ripple effects that were sent throughout each nation and education system. Only 2 in 3 children in Sub-Saharan Africa complete primary school on-time and globally, only half of primary schools have the basic infrastructure to support children with disabilities. With this in mind, around 40% of countries have not reached gender parity in primary school education.
+
+
+
+
+

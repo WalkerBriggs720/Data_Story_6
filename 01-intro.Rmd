@@ -1,0 +1,23 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
+# Introduction to Data Story #6
+
+*Note: Data Story 6 is a continuation of Data Story 3, which provides more textual explanations.*
+
+&nbsp;
+
+**Sustainable Development Goals of Interest:**
+
+- SDG 4: **Quality Education**
+- SDG 5: **Gender Equality**
+
+&nbsp;
+
+In this data story, these two sustainable development goals will be analyzed
+independently, as well as together to better understand complex education
+issues. The majority of data will be derived from Our World In Data and will
+be visualized using plots and various explanations. 
+
